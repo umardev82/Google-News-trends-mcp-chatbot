@@ -1,0 +1,25 @@
+/**
+ * =============================================================================
+ * App-specific CSS — Additional component styles
+ * =============================================================================
+ *
+ * Minimal additional styles that complement Tailwind utilities.
+ * Most styling is done inline with Tailwind classes.
+ * =============================================================================
+ */
+
+/* Smooth transitions for page changes */
+.page-transition {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

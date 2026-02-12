@@ -1,0 +1,91 @@
+/**
+ * =============================================================================
+ * Global Styles — Tailwind CSS base + custom styles
+ * =============================================================================
+ *
+ * Imports Tailwind's base, component, and utility layers.
+ * Custom styles extend Tailwind for chat-specific needs.
+ * =============================================================================
+ */
+
+/* Tailwind CSS layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   Base styles applied to all elements
+   ============================================================================= */
+@layer base {
+  /* Default body styling for the dark theme */
+  body {
+    @apply bg-dark-950 text-white antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+  }
+
+  /* Remove default scrollbar in webkit browsers for chat area */
+  .overflow-y-auto::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb {
+    @apply bg-dark-700 rounded-full;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-600;
+  }
+}
+
+/* =============================================================================
+   Prose (markdown) overrides for assistant messages
+   ============================================================================= */
+@layer components {
+  .prose {
+    @apply text-dark-100;
+  }
+
+  .prose p {
+    @apply text-sm leading-relaxed mb-2 last:mb-0;
+  }
+
+  .prose ul,
+  .prose ol {
+    @apply text-sm pl-4 mb-2;
+  }
+
+  .prose li {
+    @apply mb-1;
+  }
+
+  .prose h1,
+  .prose h2,
+  .prose h3 {
+    @apply text-white font-semibold mt-3 mb-1;
+  }
+
+  .prose h1 {
+    @apply text-lg;
+  }
+
+  .prose h2 {
+    @apply text-base;
+  }
+
+  .prose h3 {
+    @apply text-sm;
+  }
+
+  .prose pre {
+    @apply bg-dark-900 rounded-lg p-3 overflow-x-auto mb-2;
+  }
+
+  .prose blockquote {
+    @apply border-l-2 border-primary-500 pl-3 text-dark-300 italic;
+  }
+}

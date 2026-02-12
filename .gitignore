@@ -1,0 +1,44 @@
+# =============================================================================
+# Git Ignore — Files and directories excluded from version control
+# =============================================================================
+
+# -- Environment files (contain secrets) --
+.env
+.env.local
+.env.production
+
+# -- Python --
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# -- Node.js --
+node_modules/
+frontend/dist/
+frontend/node_modules/
+
+# -- IDE --
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# -- Docker --
+*.log
+
+# -- Misc --
+.cache/
+.pytest_cache/
+coverage/
+htmlcov/

@@ -1,0 +1,98 @@
+# =============================================================================
+# Docker Compose — Orchestrates all services for the LangChain ReAct chatbot.
+#
+# Services:
+#   1. frontend    — React + TypeScript UI served via Nginx
+#   2. backend     — FastAPI with LangChain ReAct agent, SSE streaming
+#   3. google-trends-mcp — Google Trends MCP server (external tool)
+#
+# Usage:
+#   docker compose up --build          # Start all services
+#   docker compose down                # Stop all services
+#   docker compose logs -f backend     # Stream backend logs
+#
+# Network:
+#   All services share the "app-network" bridge network.
+#   Backend connects to MCP via service name (no localhost hardcoding).
+# =============================================================================
+
+version: "3.9"
+
+services:
+  # ---------------------------------------------------------------------------
+  # Frontend — React + TypeScript application served via Nginx
+  # Build: Multi-stage (npm build → Nginx static serve)
+  # Port: 3000 (exposed) → 80 (internal Nginx)
+  # ---------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Backend — FastAPI with LangChain ReAct agent
+  # Handles auth, chat streaming (SSE), Supabase integration.
+  # Connects to Google Trends MCP server via Docker network.
+  # ---------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY}
+      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - SUPABASE_JWT_SECRET=${SUPABASE_JWT_SECRET}
+      - MCP_SERVER_URL=${MCP_SERVER_URL:-http://google-trends-mcp:8080/sse}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8000
+    depends_on:
+      google-trends-mcp:
+        condition: service_started
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Google Trends MCP Server — External MCP tool container
+  # Provides Google Trends data via MCP protocol over SSE transport.
+  # Backend connects via http://google-trends-mcp:8080/sse
+  # ---------------------------------------------------------------------------
+  google-trends-mcp:
+    build:
+      context: ./mcp-server
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+# =============================================================================
+# Shared network — All services communicate over this bridge network.
+# No localhost hardcoding; services reference each other by service name.
+# =============================================================================
+networks:
+  app-network:
+    driver: bridge

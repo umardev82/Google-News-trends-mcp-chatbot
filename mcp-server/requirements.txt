@@ -1,0 +1,13 @@
+# =============================================================================
+# Google Trends MCP Server Dependencies
+#
+# mcp          — Model Context Protocol SDK (server implementation)
+# pytrends     — Unofficial Google Trends API wrapper
+# uvicorn      — ASGI server for the SSE transport
+# starlette    — Used by MCP's SSE transport layer
+# =============================================================================
+
+mcp>=1.0.0
+pytrends>=4.9.0
+uvicorn>=0.27.0
+starlette>=0.36.0

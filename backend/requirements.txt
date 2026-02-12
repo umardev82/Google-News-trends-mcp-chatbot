@@ -1,0 +1,40 @@
+# =============================================================================
+# Backend Python Dependencies
+#
+# Core Framework:
+#   fastapi, uvicorn        — ASGI web framework + server
+#   pydantic-settings       — Settings management with .env support
+#
+# Authentication & Security:
+#   python-jose             — JWT token validation for Supabase auth
+#   supabase                — Supabase Python client (auth + database)
+#
+# LangChain Agent Stack:
+#   langchain, langchain-openai  — LLM orchestration with OpenAI models
+#   langchain-community          — Community tool integrations (Tavily)
+#   langgraph                    — ReAct agent graph execution
+#   langchain-mcp-adapters       — MCP protocol adapter for tool servers
+#
+# Streaming & HTTP:
+#   sse-starlette           — Server-Sent Events (SSE) for streaming responses
+#   httpx                   — Async HTTP client for external API calls
+#
+# Utilities:
+#   python-dotenv           — Load environment variables from .env files
+# =============================================================================
+
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+python-dotenv>=1.0.0
+PyJWT[crypto]>=2.8.0
+supabase>=2.0.0
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+langgraph>=0.2.0
+langchain-mcp-adapters>=0.0.1
+tavily-python>=0.3.0
+sse-starlette>=2.0.0
+httpx>=0.27.0
